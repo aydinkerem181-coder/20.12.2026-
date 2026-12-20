@@ -17,7 +17,7 @@
 - Sidebar: single fixed "Ayarlar" button at bottom; "Müdür Ayarları" reachable only via Ayarlar tab; no redundant müdür shortcuts (sidebar, top tabs, or mobile top bar).
 - User favors a single consolidated settings path; avoid scattering settings shortcuts.
 - Print is core: dedicated print windows/styles for görev emri and izin belgesi.
-- Hero image treatment (applied): slight blur + desaturation, vignette on edges, semi-transparent corporate navy gradient overlay, slow subtle horizontal "breathing" animation — disabled via prefers-reduced-motion.
+- Hero image treatment (latest preference): image must stay clearly visible — only minimal softening, no heavy blur. Cover area height kept short/wide (horizontal emphasis) on both mobile and desktop; user rejected a too-tall earlier version. Gradient overlay and slow "breathing" animation retained but very subtle; disabled via prefers-reduced-motion. General rule: user prefers the hero image prominent over stylistic effects.
 - Original draft: single HTML file with Tailwind CSS and Lucide icons; now a Vite project in this workspace.
 
 ## Decisions, constraints & rationale
