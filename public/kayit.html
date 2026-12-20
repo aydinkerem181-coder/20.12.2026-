@@ -169,13 +169,39 @@
             background:
                 linear-gradient(100deg, #0b1626 0%, #13253e 55%, #0f2938 100%);
         }
+        /* Modern, yumuşatılmış kapak görseli: hafif bulanıklık + doygunluk + iç gölge katmanı */
+        .corporate-hero-media .hero-img {
+            filter: blur(6px) saturate(1.12) brightness(0.96);
+            transform: scale(1.12);
+            will-change: filter, transform;
+        }
+        .corporate-hero-media::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background:
+                radial-gradient(120% 140% at 50% 50%, transparent 55%, rgba(11, 22, 38, 0.38) 100%),
+                linear-gradient(180deg, rgba(11, 22, 38, 0.10) 0%, rgba(11, 22, 38, 0.06) 40%, rgba(11, 22, 38, 0.26) 100%);
+        }
         .corporate-hero-scrim {
             background: linear-gradient(
                 100deg,
-                rgba(11, 22, 38, 0.92) 0%,
-                rgba(14, 29, 49, 0.80) 52%,
-                rgba(11, 22, 38, 0.48) 100%
+                rgba(11, 22, 38, 0.72) 0%,
+                rgba(14, 29, 49, 0.46) 52%,
+                rgba(11, 22, 38, 0.28) 100%
             );
+            backdrop-filter: blur(2px);
+            -webkit-backdrop-filter: blur(2px);
+        }
+        @media (prefers-reduced-motion: no-preference) {
+            .corporate-hero-media .hero-img {
+                animation: hero-drift 26s ease-in-out infinite alternate;
+            }
+            @keyframes hero-drift {
+                from { transform: scale(1.12) translateX(0); }
+                to { transform: scale(1.17) translateX(-1.2%); }
+            }
         }
         #corporate-header {
             background: rgba(255, 255, 255, 0.96);
@@ -1445,7 +1471,8 @@
                 <!-- Kurumsal Kapak / Hero Alanı (Gerçek Giriş Kapısı Fotoğrafı) -->
                 <div class="bg-white rounded-2xl overflow-hidden border border-slate-200/80 shadow-xs">
                     <div class="corporate-hero-media relative w-full overflow-hidden aspect-[16/7] sm:aspect-[2.85/1] bg-slate-900">
-                        <img src="/assets/aistudio/image_8977ef6b.png" alt="Batman Belediyesi Mezarlıklar Müdürlüğü Giriş Kapısı" referrerpolicy="no-referrer" onerror="this.style.display='none'" class="w-full h-full object-cover object-[center_52%] scale-[1.06] select-none">
+                        <img src="/assets/aistudio/image_8977ef6b.png" alt="Batman Belediyesi Mezarlıklar Müdürlüğü Giriş Kapısı" referrerpolicy="no-referrer" onerror="this.style.display='none'" class="hero-img w-full h-full object-cover object-[center_52%] select-none">
+                        <div class="corporate-hero-scrim absolute inset-0 pointer-events-none"></div>
                     </div>
                     <div class="corporate-hero-inner p-4 sm:p-6 border-t border-slate-200 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 sm:gap-5">
                         <div class="space-y-1.5 max-w-2xl">

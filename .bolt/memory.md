@@ -9,6 +9,7 @@
 ## Brand personality & voice
 
 - Turkish-language interface; official municipal/administrative tone.
+- Modern, polished corporate aesthetic expected on public-facing hero visuals.
 
 ## Visual design & UX direction
 
@@ -16,6 +17,7 @@
 - Sidebar: single fixed "Ayarlar" button at bottom; "Müdür Ayarları" reachable only via Ayarlar tab; no redundant müdür shortcuts (sidebar, top tabs, or mobile top bar).
 - User favors a single consolidated settings path; avoid scattering settings shortcuts.
 - Print is core: dedicated print windows/styles for görev emri and izin belgesi.
+- Hero image treatment (applied): slight blur + desaturation, vignette on edges, semi-transparent corporate navy gradient overlay, slow subtle horizontal "breathing" animation — disabled via prefers-reduced-motion.
 - Original draft: single HTML file with Tailwind CSS and Lucide icons; now a Vite project in this workspace.
 
 ## Decisions, constraints & rationale
